@@ -21,46 +21,73 @@
                 compatible = "zmk,keymap";
 
                 default_layer {
-                        label = "QWERTY";
+                        label = "TYPING ";
 // -----------------------------------------------------------------------------------------
-// |  TAB |  Q  |  W  |  E  |  R  |  T  |   |  Y  |  U   |  I  |  O  |  P  | BKSP |
-// | CTRL |  A  |  S  |  D  |  F  |  G  |   |  H  |  J   |  K  |  L  |  ;  |  '   |
-// | SHFT |  Z  |  X  |  C  |  V  |  B  |   |  N  |  M   |  ,  |  .  |  /  | ESC  |
-//                    | GUI | LWR | SPC |   | ENT | RSE  | ALT |
+// |      |  Q  |  W  |  F  |  P  |  G  |   |  J  |  L   |  U  |  Y  |  ;  |      |
+// |      |  A  |  R  |  S  |  T  |  D  |   |  H  |  N   |  E  |  I  |  O  |      |
+// |      |  Z  |  X  |  C  |  V  |  B  |   |  K  |  M   |  ,  |  .  |  /  |      |
+//                  | CTRL | LWR | BKSP |   | SPC | RSE  | SHFT |
                         bindings = <
-   &kp TAB   &kp Q &kp W &kp E &kp R &kp T   &kp Y &kp U  &kp I     &kp O   &kp P    &kp BSPC
-   &kp LCTRL &kp A &kp S &kp D &kp F &kp G   &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
-   &kp LSHFT &kp Z &kp X &kp C &kp V &kp B   &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp ESC
-                  &kp LGUI &mo 1 &kp SPACE   &kp RET &mo 2 &kp RALT
+   &trans &kp Q &kp W &kp F &kp P &kp G    &kp J &kp L  &kp U     &kp Y   &kp SEMI &trans
+   &trans &kp A &kp R &kp S &kp T &kp D    &kp H &kp N  &kp E     &kp I   &kp O    &trans
+   &trans &kp Z &kp X &kp C &kp V &kp B    &kp K &kp M  &kp COMMA &kp DOT &kp FSLH &trans
+                  &kp LCTRL &mo 1 &kp BKSP &kp SPACE    &mo 2     &kp LSHFT
                         >;
                 };
                 lower_layer {
-                        label = "NUMBER";
-// -----------------------------------------------------------------------------------------
-// |  TAB |  1  |  2  |  3  |  4  |  5  |   |  6  |  7  |  8  |  9  |  0  | BKSP |
-// | BTCLR| BT1 | BT2 | BT3 | BT4 | BT5 |   | LFT | DWN |  UP | RGT |     |      |
-// | SHFT |     |     |     |     |     |   |     |     |     |     |     |      |
-//                    | GUI |     | SPC |   | ENT |     | ALT |
-                        bindings = <
-   &kp TAB    &kp N1       &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8 &kp N9    &kp N0 &kp BSPC
-   &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &trans
-   &kp LSHFT  &trans       &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &trans
-                          	        &kp LGUI     &trans       &kp SPACE      &kp RET  &trans   &kp RALT
-                        >;
-                };
-
-                raise_layer {
                         label = "SYMBOL";
 // -----------------------------------------------------------------------------------------
-// |  TAB |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  | BKSP |
-// | CTRL |     |     |     |     |     |   |  -  |  =  |  [  |  ]  |  \  |  `   |
-// | SHFT |     |     |     |     |     |   |  _  |  +  |  {  |  }  | "|" |  ~   |
-//                    | GUI |     | SPC |   | ENT |     | ALT |
+// |      |  -  |  =  |  [  |  ]  |  \  |   |     |  UP |     |     |  '  |      |
+// |      |  _  |  +  |  {  |  }  | "|" |   | LFT | DWN | RGT |     |     |      |
+// |      | BT1 | BT2 | BT3 | BT4 | BT5 |   |BTCLR|     |     |     |     |      |
+//                    | ALT |     | DEL |   | TAB | ENT | GUI |
                         bindings = <
-   &kp  TAB  &kp EXCL &kp AT &kp HASH &kp DLLR &kp PRCNT   &kp CARET &kp AMPS  &kp KP_MULTIPLY &kp LPAR &kp RPAR &kp BSPC
-   &kp LCTRL &trans   &trans &trans   &trans   &trans      &kp MINUS &kp EQUAL &kp LBKT        &kp RBKT &kp BSLH &kp GRAVE
-   &kp LSHFT &trans   &trans &trans   &trans   &trans      &kp UNDER &kp PLUS  &kp LBRC        &kp RBRC &kp PIPE &kp TILDE
-                    	     &kp LGUI &trans   &kp SPACE   &kp RET   &trans    &kp RALT
+   &trans &kp MINUS &kp EQUAL &kp LBKT &kp RBKT &kp BSLH                      &trans     &trans   &kp UP   &trans    &kp SQT &trans
+   &trans &kp UNDER &kp PLUS  &kp LBRC &kp RBRC &kp PIPE                      &trans     &kp LEFT &kp DOWN &kp RIGHT &trans  &trans
+   &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4    &bt BT_CLR &trans   &trans   &trans    &trans  &reset
+                          	    &kp LALT     &trans       &kp DEL         &kp TAB    &kp RET  &kp RGUI
+                        >;
+                };
+                raise_layer {
+                        label = "NUMBER";
+// -----------------------------------------------------------------------------------------
+// |      |  1  |  2  |  3  |  4  |     |   |     |  7  |  8  |  9  |     |      |
+// |      | A1  | A2  | A3  | A4  |     |   |     |  4  |  5  |  6  |     |      |
+// |      |     |     |     |     |     |   |  0  |  1  |  2  |  3  |     |      |
+//                    |     |     |     |   |     |     |     |
+                        bindings = <
+   &trans &kp N1 &kp N2 &kp N3 &kp N4 &trans     &trans &kp N7 &kp N8 &kp N9 &trans &trans
+   &trans &trans &trans &trans &trans &trans     &trans &kp N4 &kp N5 &kp N6 &trans &trans
+   &trans &trans &trans &trans &trans &trans     &kp N0 &kp N1 &kp N2 &kp N3 &trans &trans
+                    	&trans &tg 3  &trans     &trans &trans &trans
+                        >;
+                };
+                gaming_layer {
+                        label = "GAMING";
+// -----------------------------------------------------------------------------------------
+// |      | TAB |  Q  |  W  |  E  |  R  |   |     |     |     |     |     |      |
+// |      | CTR |  A  |  S  |  D  |  F  |   |     |     |     |     |     |      |
+// |      | SFT |  Z  |  X  |  C  |  V  |   |     |     |     |     |     |      |
+//                    |     |     | SPC |   |     |     |     |
+                        bindings = <
+   &trans &KP TAB   &KP Q &kp W  &KP E  &KP R         &trans &trans &trans &trans &trans &trans
+   &trans &KP LCTRL &KP A &KP S  &KP D  &KP F         &trans &trans &trans &trans &trans &trans
+   &trans &KP LSHFT &KP Z &KP X  &KP C  &KP V         &trans &trans &trans &trans &trans &trans
+                    	  &mo 4  &trans &kp SPACE     &trans &trans &trans
+                        >;
+                };
+                switch_layer {
+                        label = "SWITCH";
+// -----------------------------------------------------------------------------------------
+// |      |  1  |  2  |  3  |  4  |     |   |     |  7  |  8  |  9  |     |      |
+// |      | A1  | A2  | A3  | A4  |     |   |     |  4  |  5  |  6  |     |      |
+// |      |     |     |     |     |     |   |  0  |  1  |  2  |  3  |     |      |
+//                    |     |     |     |   |     |     |     |
+                        bindings = <
+   &trans &kp N1      &kp N2      &kp N3      &kp N4      &trans     &trans &trans &trans &trans &trans &trans
+   &trans &mt LALT N1 &mt LALT N2 &mt LALT N3 &mt LALT N4 &trans     &trans &trans &trans &trans &trans &trans
+   &trans &trans      &trans      &trans      &trans      &trans     &trans &trans &trans &trans &trans &trans
+                    	          &trans      &trans      &trans     &trans &trans &trans
                         >;
                 };
         };
